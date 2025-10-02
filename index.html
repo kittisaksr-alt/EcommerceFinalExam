@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ฝึกทำข้อสอบพาณิชย์อิเล็กทรอนิกส์</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Sarabun', Arial, sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 18px;
+            text-align: center;
+            cursor: pointer;
+            background: #e9ecef;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #495057;
+        }
+        
+        .tab:hover {
+            background: #dee2e6;
+        }
+        
+        .tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 0;
+            min-height: 600px;
+        }
+        
+        .question-section {
+            padding: 30px;
+            border-right: 2px solid #e9ecef;
+            overflow-y: auto;
+            max-height: 800px;
+        }
+        
+        .question-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .scenario {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .scenario h3 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+        
+        .scenario p, .scenario ul {
+            margin-bottom: 12px;
+            color: #4a5568;
+        }
+        
+        .scenario ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .scenario li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+        
+        .scenario li:before {
+            content: "•";
+            position: absolute;
+            left: 8px;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .sub-question {
+            margin-bottom: 25px;
+        }
+        
+        .sub-question h4 {
+            color: #2d3748;
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .sub-question textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Sarabun', Arial, sans-serif;
+            font-size: 15px;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+        
+        .sub-question textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        table td {
+            border: 1px solid #e2e8f0;
+            padding: 10px;
+        }
+        
+        table input, table textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            font-family: 'Sarabun', Arial, sans-serif;
+        }
+        
+        table textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+        
+        .guidelines-section {
+            background: #f8f9fa;
+            padding: 30px;
+            overflow-y: auto;
+            max-height: 800px;
+        }
+        
+        .guidelines-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .guidelines-title:before {
+            content: "💡";
+            font-size: 24px;
+        }
+        
+        .guideline-level {
+            margin-bottom: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+        }
+        
+        .guideline-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+        
+        .guideline-header:hover {
+            opacity: 0.9;
+        }
+        
+        .guideline-header .arrow {
+            transition: transform 0.3s;
+            font-size: 20px;
+        }
+        
+        .guideline-header.active .arrow {
+            transform: rotate(180deg);
+        }
+        
+        .guideline-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding: 0 20px;
+        }
+        
+        .guideline-content.active {
+            max-height: 2000px;
+            padding: 20px;
+        }
+        
+        .guideline-content h4 {
+            color: #667eea;
+            margin: 15px 0 10px 0;
+            font-size: 16px;
+        }
+        
+        .guideline-content ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .guideline-content li {
+            padding: 8px 0 8px 24px;
+            position: relative;
+            color: #4a5568;
+        }
+        
+        .guideline-content li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #48bb78;
+            font-weight: bold;
+        }
+        
+        .guideline-content p {
+            color: #4a5568;
+            margin: 10px 0;
+        }
+        
+        .scoring {
+            background: #fff5f5;
+            border: 2px solid #feb2b2;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .scoring h4 {
+            color: #c53030;
+            margin-bottom: 10px;
+        }
+        
+        .scoring ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .scoring li {
+            padding: 5px 0;
+            color: #742a2a;
+        }
+        
+        .question-content {
+            display: none;
+        }
+        
+        .question-content.active {
+            display: block;
+        }
+        
+        @media (max-width: 1024px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-section {
+                border-right: none;
+                border-bottom: 2px solid #e9ecef;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ฝึกทำข้อสอบพาณิชย์อิเล็กทรอนิกส์</h1>
+            <p>วิชา 122334 | คะแนนเต็ม 40 คะแนน | เวลา 120 นาที</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab(1)">ข้อ 1: TAM Analysis (20 คะแนน)</button>
+            <button class="tab" onclick="switchTab(2)">ข้อ 2: Customer Journey (20 คะแนน)</button>
+        </div>
+        
+        <div class="content">
+            <!-- Question 1 -->
+            <div id="question1" class="question-section question-content active">
+                <div class="question-title">ข้อที่ 1: การวิเคราะห์ Technology Acceptance Model (TAM)</div>
+                
+                <div class="scenario">
+                    <h3>กรณีศึกษา</h3>
+                    <p>บริษัท <strong>"FreshFood Delivery"</strong> เป็นแพลตฟอร์มสั่งอาหารออนไลน์ที่เพิ่งเปิดตัวแอปพลิเคชันใหม่ที่มีฟีเจอร์ <strong>AR (Augmented Reality)</strong> เพื่อให้ลูกค้าสามารถดูภาพอาหารแบบ 3 มิติก่อนสั่ง พร้อมทั้งมีระบบ <strong>AI Recommendation</strong> ที่แนะนำเมนูตามความชอบส่วนตัว</p>
+                    
+                    <p>อย่างไรก็ตาม หลังจากเปิดตัว 3 เดือน พบว่ามีผู้ดาวน์โหลดแอปจำนวนมาก แต่มีเพียง <strong>15%</strong> เท่านั้นที่ใช้งานฟีเจอร์ใหม่เหล่านี้ และอัตราการสั่งอาหารผ่านแอปยังต่ำกว่าเป้าหมาย ทางบริษัทต้องการเข้าใจพฤติกรรมของผู้ใช้งานและปรับปรุงแอปให้มีประสิทธิภาพมากขึ้น</p>
+                </div>
+                
+                <div class="sub-question">
+                    <h4>1. TAM มีองค์ประกอบสำคัญอะไรบ้าง (5 องค์ประกอบ)</h4>
+                    <textarea placeholder="พิมพ์คำตอบของคุณที่นี่..."></textarea>
+                </div>
+                
+                <div class="sub-question">
+                    <h4>2. บริษัท FreshFood Delivery สามารถนำ TAM มาใช้แก้ปัญหานี้ได้อย่างไร ยกตัวอย่างให้เข้าใจ</h4>
+                    <textarea placeholder="พิมพ์คำตอบของคุณที่นี่..."></textarea>
+                </div>
+                
+                <div class="sub-question">
+                    <h4>3. บริษัทจะวัดผลความสำเร็จได้อย่างไร</h4>
+                    <textarea placeholder="พิมพ์คำตอบของคุณที่นี่..."></textarea>
+                </div>
+                
+                <div class="scoring">
+                    <h4>เกณฑ์การให้คะแนน:</h4>
+                    <ul>
+                        <li>• ความเข้าใจองค์ประกอบ TAM (8 คะแนน)</li>
+                        <li>• การประยุกต์ใช้กับธุรกิจ (8 คะแนน)</li>
+                        <li>• วิธีการวัดผล (4 คะแนน)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Question 2 -->
+            <div id="question2" class="question-section question-content">
+                <div class="question-title">ข้อที่ 2: Customer Journey Analysis & Omnichannel Analysis</div>
+                
+                <div class="scenario">
+                    <h3>กรณีศึกษา</h3>
+                    <p>คุณสมชาย มีประสบการณ์การซื้อเครื่องใช้ไฟฟ้าจาก <strong>HomePro</strong> ดังนี้:</p>
+                    <ul>
+                        <li>เห็น YouTube Ads แนะนำเครื่องฟอกอากาศรุ่นใหม่</li>
+                        <li>ค้นหาข้อมูลเพิ่มเติมผ่าน Google และเข้าเว็บไซต์ HomePro</li>
+                        <li>โทรไปสอบถามรายละเอียดกับ Call Center ของ HomePro</li>
+                        <li>ไปเยี่ยมชมสินค้าจริงที่สาขา HomePro เซ็นทรัล พระราม 2</li>
+                        <li>ตัดสินใจซื้อผ่าน LINE Official Account ของ HomePro เพราะได้ส่วนลดพิเศษ</li>
+                        <li>โพสต์รีวิวพร้อมรูปภาพบน Facebook Page ของตัวเองหลังใช้งาน 2 สัปดาห์</li>
+                    </ul>
+                </div>
+                
+                <div class="sub-question">
+                    <h4>ตารางที่ 1: Customer Journey Analysis</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width: 10%">ขั้นตอน</th>
+                                    <th style="width: 25%">ชื่อขั้นตอน</th>
+                                    <th style="width: 30%">Touchpoint ที่พบ</th>
+                                    <th style="width: 35%">อารมณ์/ความรู้สึก</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><input type="text" placeholder="เช่น Awareness"></td>
+                                    <td>YouTube Ads</td>
+                                    <td><textarea placeholder="อธิบายอารมณ์/ความรู้สึก"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><input type="text" placeholder="ชื่อขั้นตอน"></td>
+                                    <td>เว็บไซต์ HomePro</td>
+                                    <td><textarea placeholder="อธิบายอารมณ์/ความรู้สึก"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><input type="text" placeholder="ชื่อขั้นตอน"></td>
+                                    <td>Call Center</td>
+                                    <td><textarea placeholder="อธิบายอารมณ์/ความรู้สึก"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><input type="text" placeholder="ชื่อขั้นตอน"></td>
+                                    <td>สาขา HomePro</td>
+                                    <td><textarea placeholder="อธิบายอารมณ์/ความรู้สึก"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><input type="text" placeholder="ชื่อขั้นตอน"></td>
+                                    <td>LINE Official Account</td>
+                                    <td><textarea placeholder="อธิบายอารมณ์/ความรู้สึก"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td><input type="text" placeholder="ชื่อขั้นตอน"></td>
+                                    <td>Facebook</td>
+                                    <td><textarea placeholder="อธิบายอารมณ์/ความรู้สึก"></textarea></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="sub-question">
+                    <h4>ตารางที่ 2: การวิเคราะห์ Omnichannel</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%">หัวข้อ</th>
+                                    <th style="width: 60%">คำตอบ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>ประโยชน์ที่ HomePro ได้รับจาก Omnichannel</strong></td>
+                                    <td><textarea placeholder="อธิบายประโยชน์ที่ได้รับ" style="min-height: 100px;"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Digital Marketing KPIs ที่ควรใช้วัดผล</strong></td>
+                                    <td><textarea placeholder="ระบุ KPIs ที่เหมาะสม" style="min-height: 100px;"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ข้อเสนอแนะเพิ่มเติม</strong></td>
+                                    <td><textarea placeholder="เสนอแนะแนวทางปรับปรุง" style="min-height: 100px;"></textarea></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="scoring">
+                    <h4>เกณฑ์การให้คะแนน:</h4>
+                    <ul>
+                        <li>• Customer Journey และ Touchpoints (10 คะแนน)</li>
+                        <li>• ประโยชน์ของ Omnichannel (5 คะแนน)</li>
+                        <li>• การวัดผล Digital Marketing (5 คะแนน)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Guidelines Section -->
+            <div id="guidelines1" class="guidelines-section question-content active">
+                <div class="guidelines-title">คำแนะนำการตอบข้อสอบ</div>
+                
+                <!-- Level 1 -->
+                <div class="guideline-level">
+                    <div class="guideline-header" onclick="toggleGuideline(this)">
+                        <span>ระดับ 1: จุดที่ต้องครอบคลุม</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="guideline-content">
+                        <h4>จุดสำคัญที่ต้องตอบ:</h4>
+                        <ul>
+                            <li>ระบุ 5 องค์ประกอบของ TAM ให้ครบถ้วน</li>
+                            <li>อธิบายความหมายของแต่ละองค์ประกอบ</li>
+                            <li>เชื่อมโยงแต่ละองค์ประกอบกับกรณีศึกษา FreshFood Delivery</li>
+                            <li>เสนอแนวทางแก้ไขที่เป็นรูปธรรม</li>
+                            <li>ระบุวิธีการวัดผลที่ชัดเจน</li>
+                        </ul>
+                        
+                        <h4>โครงสร้างคำตอบที่แนะนำ:</h4>
+                        <p><strong>ส่วนที่ 1:</strong> อธิบายองค์ประกอบทั้ง 5 พร้อมนิยาม</p>
+                        <p><strong>ส่วนที่ 2:</strong> วิเคราะห์ปัญหาของ FreshFood Delivery ตามกรอบ TAM</p>
+                        <p><strong>ส่วนที่ 3:</strong> เสนอวิธีการปรับปรุงและวัดผล</p>
+                    </div>
+                </div>
+                
+                <!-- Level 2 -->
+                <div class="guideline-level">
+                    <div class="guideline-header" onclick="toggleGuideline(this)">
+                        <span>ระดับ 2: คำถามชี้แนะ</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="guideline-content">
+                        <h4>คำถามสำหรับข้อ 1.1 (องค์ประกอบ TAM):</h4>
+                        <ul>
+                            <li>TAM ย่อมาจากอะไร และใช้วัดอะไร?</li>
+                            <li>5 องค์ประกอบหลักของ TAM คืออะไร? (PU, PEOU, ATT, BI, AU)</li>
+                            <li>แต่ละองค์ประกอบมีความหมายว่าอย่างไร?</li>
+                            <li>องค์ประกอบเหล่านี้เชื่อมโยงกันอย่างไร?</li>
+                        </ul>
+                        
+                        <h4>คำถามสำหรับข้อ 1.2 (การประยุกต์):</h4>
+                        <ul>
+                            <li>ทำไมผู้ใช้ถึงไม่ใช้ฟีเจอร์ AR/AI? เกี่ยวข้องกับองค์ประกอบไหน?</li>
+                            <li>ปัญหาอยู่ที่ PU (ประโยชน์) หรือ PEOU (ความง่าย)?</li>
+                            <li>บริษัทควรปรับปรุงอะไรเพื่อเพิ่ม Perceived Usefulness?</li>
+                            <li>บริษัทควรปรับปรุงอะไรเพื่อเพิ่ม Perceived Ease of Use?</li>
+                            <li>ยกตัวอย่างการปรับปรุงที่เป็นรูปธรรม</li>
+                        </ul>
+                        
+                        <h4>คำถามสำหรับข้อ 1.3 (การวัดผล):</h4>
+                        <ul>
+                            <li>จะวัดว่าผู้ใช้รับรู้ประโยชน์ (PU) มากขึ้นได้อย่างไร?</li>
+                            <li>จะวัดว่าใช้งานง่ายขึ้น (PEOU) ได้อย่างไร?</li>
+                            <li>จะวัด Attitude และ Behavioral Intention ได้อย่างไร?</li>
+                            <li>ควรใช้ metrics อะไรบ้าง?</li>
+                        </ul>
+                        
+                        <h4>เช็คลิสต์การตอบ:</h4>
+                        <ul>
+                            <li>ครบ 5 องค์ประกอบ: PU, PEOU, ATT, BI, AU</li>
+                            <li>มีการเชื่อมโยงกับเคสชัดเจน</li>
+                            <li>มีตัวอย่างที่เป็นรูปธรรม</li>
+                            <li>มีวิธีการวัดผลที่ชัดเจน</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Level 3 -->
+                <div class="guideline-level">
+                    <div class="guideline-header" onclick="toggleGuideline(this)">
+                        <span>ระดับ 3: โครงร่างคำตอบละเอียด</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="guideline-content">
+                        <h4>ข้อ 1.1: โครงร่างการอธิบายองค์ประกอบ</h4>
+                        <p><strong>1. Perceived Usefulness (PU) - การรับรู้ประโยชน์</strong></p>
+                        <p>ความหมาย: ระดับที่ผู้ใช้เชื่อว่าเทคโนโลยีจะช่วยเพิ่มประสิทธิภาพการทำงาน</p>
+                        <p>ในเคสนี้: ผู้ใช้ต้องเห็นว่า AR/AI ช่วยให้...</p>
+                        
+                        <p><strong>2. Perceived Ease of Use (PEOU) - การรับรู้ความง่าย</strong></p>
+                        <p>ความหมาย: ระดับที่ผู้ใช้เชื่อว่าเทคโนโลยีใช้งานง่าย ไม่ซับซ้อน</p>
+                        <p>ในเคสนี้: ฟีเจอร์ AR/AI ต้องง่ายต่อการใช้งาน...</p>
+                        
+                        <p><strong>3. Attitude Toward Using (ATT) - ทัศนคติ</strong></p>
+                        <p>ความหมาย: ความรู้สึกเชิงบวกหรือลบต่อการใช้เทคโนโลยี</p>
+                        
+                        <p><strong>4. Behavioral Intention (BI) - ความตั้งใจใช้</strong></p>
+                        <p>ความหมาย: ความตั้งใจที่จะใช้เทคโนโลยีในอนาคต</p>
+                        
+                        <p><strong>5. Actual Use (AU) - การใช้งานจริง</strong></p>
+                        <p>ความหมาย: พฤติกรรมการใช้งานจริงของผู้ใช้</p>
+                        
+                        <h4>ข้อ 1.2: โครงร่างการประยุกต์ใช้</h4>
+                        <p><strong>ปัญหาที่พบ:</strong> มีเพียง 15% ที่ใช้ฟีเจอร์ใหม่</p>
+                        
+                        <p><strong>วิเคราะห์ตาม TAM:</strong></p>
+                        <p>• <strong>ปัญหา PU:</strong> ลูกค้าไม่เห็นประโยชน์ของ AR/AI → ควรแสดงให้เห็นว่าช่วยอะไรได้บ้าง</p>
+                        <p>• <strong>ปัญหา PEOU:</strong> อาจใช้งานยาก ซับซ้อน → ควรทำให้เข้าใจง่าย มี tutorial</p>
+                        
+                        <p><strong>ตัวอย่างแนวทางแก้ไข:</strong></p>
+                        <p>• เพิ่ม PU: ควรเพิ่มคำอธิบายว่าฟีเจอร์ช่วยให้เลือกอาหารได้ถูกใจมากขึ้น ประหยัดเวลา</p>
+                        <p>• เพิ่ม PEOU: ควรมี onboarding tutorial, ทำ UI ให้ใช้งานง่าย, มีคำแนะนำชัดเจน</p>
+                        
+                        <h4>ข้อ 1.3: โครงร่างการวัดผล</h4>
+                        <p><strong>วัด Perceived Usefulness:</strong></p>
+                        <p>• ใช้แบบสอบถาม: "คุณคิดว่าฟีเจอร์นี้มีประโยชน์แค่ไหน?" (1-5)</p>
+                        <p>• วัดจาก metrics: เวลาที่ใช้ในการตัดสินใจลดลง, ความพึงพอใจเพิ่มขึ้น</p>
+                        
+                        <p><strong>วัด Perceived Ease of Use:</strong></p>
+                        <p>• ใช้แบบสอบถาม: "คุณคิดว่าฟีเจอร์นี้ใช้งานง่ายแค่ไหน?"</p>
+                        <p>• วัดจาก metrics: อัตราการทำ tutorial สำเร็จ, เวลาที่ใช้ในการทำความเข้าใจ</p>
+                        
+                        <p><strong>วัด Behavioral Intention & Actual Use:</strong></p>
+                        <p>• % ผู้ใช้ที่กลับมาใช้ฟีเจอร์ซ้ำ (Retention Rate)</p>
+                        <p>• จำนวนครั้งที่ใช้ฟีเจอร์ต่อเดือน (Frequency)</p>
+                        <p>• Conversion Rate จากการดูสินค้าเป็นการสั่งซื้อ</p>
+                        
+                        <h4>ตัวอย่างประโยคเริ่มต้น:</h4>
+                        <p>• "องค์ประกอบแรกของ TAM คือ Perceived Usefulness (PU) ซึ่งหมายถึง..."</p>
+                        <p>• "ในกรณีของ FreshFood Delivery ปัญหาหลักที่พบคือ..."</p>
+                        <p>• "บริษัทสามารถปรับปรุง PU ได้โดยการ..."</p>
+                        <p>• "วิธีการวัดผลความสำเร็จสามารถทำได้โดย..."</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Guidelines for Question 2 -->
+            <div id="guidelines2" class="guidelines-section question-content">
+                <div class="guidelines-title">คำแนะนำการตอบข้อสอบ</div>
+                
+                <!-- Level 1 -->
+                <div class="guideline-level">
+                    <div class="guideline-header" onclick="toggleGuideline(this)">
+                        <span>ระดับ 1: จุดที่ต้องครอบคลุม</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="guideline-content">
+                        <h4>จุดสำคัญที่ต้องตอบ:</h4>
+                        <ul>
+                            <li>ระบุชื่อขั้นตอนใน Customer Journey ทั้ง 6 ขั้นให้ครบถ้วน</li>
+                            <li>อธิบายอารมณ์/ความรู้สึกของลูกค้าในแต่ละจุดสัมผัส</li>
+                            <li>วิเคราะห์ประโยชน์ของ Omnichannel ต่อ HomePro</li>
+                            <li>เสนอ KPIs ที่เหมาะสมสำหรับวัดผล</li>
+                            <li>ให้ข้อเสนอแนะเชิงปรับปรุง</li>
+                        </ul>
+                        
+                        <h4>โครงสร้างคำตอบที่แนะนำ:</h4>
+                        <p><strong>ตารางที่ 1:</strong> แบ่งเป็น 6 ขั้นตอน ตั้งแต่ Awareness → Purchase → Post-Purchase</p>
+                        <p><strong>ตารางที่ 2:</strong> ประโยชน์ + KPIs + ข้อเสนอแนะ แยกประเด็นชัดเจน</p>
+                    </div>
+                </div>
+                
+                <!-- Level 2 -->
+                <div class="guideline-level">
+                    <div class="guideline-header" onclick="toggleGuideline(this)">
+                        <span>ระดับ 2: คำถามชี้แนะ</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="guideline-content">
+                        <h4>คำถามสำหรับตารางที่ 1:</h4>
+                        <ul>
+                            <li>6 ขั้นตอนหลักของ Customer Journey คืออะไร?</li>
+                            <li>ขั้นตอนที่ 1 (YouTube Ads) คือขั้นตอนอะไร? (Awareness?)</li>
+                            <li>ขั้นตอนที่ 2-3 (เว็บไซต์, Call Center) คือขั้นตอนอะไร? (Consideration?)</li>
+                            <li>ขั้นตอนที่ 4 (เยี่ยมชมสาขา) คือขั้นตอนอะไร? (Evaluation?)</li>
+                            <li>ขั้นตอนที่ 5 (ซื้อผ่าน LINE) คือขั้นตอนอะไร? (Purchase?)</li>
+                            <li>ขั้นตอนที่ 6 (รีวิว Facebook) คือขั้นตอนอะไร? (Post-Purchase/Advocacy?)</li>
+                        </ul>
+                        
+                        <h4>คำถามสำหรับอารมณ์/ความรู้สึก:</h4>
+                        <ul>
+                            <li>ลูกค้ารู้สึกอย่างไรเมื่อเห็นโฆษณา? (สนใจ? อยากรู้มากขึ้น?)</li>
+                            <li>ลูกค้ารู้สึกอย่างไรเมื่อค้นหาข้อมูล? (กำลังเปรียบเทียบ? ต้องการข้อมูลเพิ่ม?)</li>
+                            <li>ลูกค้ารู้สึกอย่างไรเมื่อโทรสอบถาม? (ต้องการความมั่นใจ?)</li>
+                            <li>ลูกค้ารู้สึกอย่างไรเมื่อไปดูของจริง? (ต้องการทดสอบ? ลังเล?)</li>
+                            <li>ลูกค้ารู้สึกอย่างไรเมื่อได้ส่วนลด? (พอใจ? ตัดสินใจได้?)</li>
+                            <li>ลูกค้ารู้สึกอย่างไรหลังใช้งาน? (ประทับใจ? อยากแชร์?)</li>
+                        </ul>
+                        
+                        <h4>คำถามสำหรับตารางที่ 2:</h4>
+                        <ul>
+                            <li>Omnichannel คืออะไร? ต่างจาก Multichannel อย่างไร?</li>
+                            <li>HomePro ได้ประโยชน์อะไรจากการใช้ Omnichannel?</li>
+                            <li>ลูกค้าสามารถเปลี่ยน channel ได้อย่างราบรื่นหรือไม่?</li>
+                            <li>KPIs ที่ควรวัดคืออะไร? (Conversion Rate, Customer Satisfaction, etc.)</li>
+                            <li>HomePro ควรปรับปรุงอะไรเพิ่มเติม?</li>
+                        </ul>
+                        
+                        <h4>เช็คลิสต์การตอบ:</h4>
+                        <ul>
+                            <li>ครบทั้ง 6 ขั้นตอน Customer Journey</li>
+                            <li>อารมณ์/ความรู้สึกสอดคล้องกับพฤติกรรม</li>
+                            <li>มีการวิเคราะห์ประโยชน์ Omnichannel อย่างน้อย 3 ข้อ</li>
+                            <li>มี KPIs อย่างน้อย 4-5 ตัว</li>
+                            <li>ข้อเสนอแนะเป็นรูปธรรม สามารถนำไปใช้ได้จริง</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Level 3 -->
+                <div class="guideline-level">
+                    <div class="guideline-header" onclick="toggleGuideline(this)">
+                        <span>ระดับ 3: โครงร่างคำตอบละเอียด</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="guideline-content">
+                        <h4>ตารางที่ 1: ตัวอย่างโครงร่าง Customer Journey</h4>
+                        
+                        <p><strong>ขั้นตอน 1: Awareness (การรับรู้)</strong></p>
+                        <p>Touchpoint: YouTube Ads</p>
+                        <p>อารมณ์: เริ่มต้นสนใจ, อยากรู้จักผลิตภัณฑ์มากขึ้น, รู้สึกว่าอาจตอบโจทย์ความต้องการ</p>
+                        
+                        <p><strong>ขั้นตอน 2: Interest/Consideration (การพิจารณา)</strong></p>
+                        <p>Touchpoint: เว็บไซต์ HomePro</p>
+                        <p>อารมณ์: กำลังค้นหาข้อมูล, ต้องการรายละเอียดเพิ่มเติม, เปรียบเทียบสเปค-ราคา</p>
+                        
+                        <p><strong>ขั้นตอน 3: Consideration/Evaluation (การประเมิน)</strong></p>
+                        <p>Touchpoint: Call Center</p>
+                        <p>อารมณ์: ต้องการคำตอบที่ชัดเจน, ต้องการคำแนะนำจากผู้เชี่ยวชาญ, สร้างความมั่นใจ</p>
+                        
+                        <p><strong>ขั้นตอน 4: Evaluation/Intent (การตัดสินใจ)</strong></p>
+                        <p>Touchpoint: สาขา HomePro</p>
+                        <p>อารมณ์: ต้องการทดลองสัมผัสสินค้าจริง, เกือบตัดสินใจแล้ว, อาจยังลังเลเล็กน้อย</p>
+                        
+                        <p><strong>ขั้นตอน 5: Purchase (การซื้อ)</strong></p>
+                        <p>Touchpoint: LINE Official Account</p>
+                        <p>อารมณ์: พอใจกับส่วนลด, ตัดสินใจซื้อได้แล้ว, รู้สึกว่าได้ดีล, สะดวกในการสั่งซื้อ</p>
+                        
+                        <p><strong>ขั้นตอน 6: Post-Purchase/Advocacy (หลังการซื้อ)</strong></p>
+                        <p>Touchpoint: Facebook</p>
+                        <p>อารมณ์: ประทับใจการใช้งาน, อยากแนะนำผู้อื่น, ภูมิใจในการซื้อ, เป็นแบรนด์แอมบาสเดอร์</p>
+                        
+                        <h4>ตารางที่ 2: ตัวอย่างโครงร่างการวิเคราะห์</h4>
+                        
+                        <p><strong>ประโยชน์ที่ HomePro ได้รับจาก Omnichannel:</strong></p>
+                        <p>• เพิ่มโอกาสการขาย - ลูกค้าสามารถเลือกช่องทางที่สะดวกที่สุด</p>
+                        <p>• สร้างประสบการณ์ที่ดี - ข้อมูลเชื่อมโยงกันทุกช่องทาง ไม่ต้องบอกซ้ำ</p>
+                        <p>• เก็บข้อมูลลูกค้าได้ครบถ้วน - รู้ว่าลูกค้าผ่านช่องทางไหนบ้าง</p>
+                        <p>• เพิ่มความภักดี - ลูกค้าได้รับบริการที่สม่ำเสมอทุกช่องทาง</p>
+                        <p>• ลดต้นทุน - ลูกค้าสามารถหาข้อมูลเองได้ ลด workload call center</p>
+                        
+                        <p><strong>Digital Marketing KPIs ที่ควรใช้วัดผล:</strong></p>
+                        <p>• Conversion Rate แต่ละ touchpoint</p>
+                        <p>• Customer Journey Completion Rate</p>
+                        <p>• Average Time to Purchase</p>
+                        <p>• Cross-Channel Attribution (ช่องทางไหนมีส่วนช่วยในการตัดสินใจมากที่สุด)</p>
+                        <p>• Customer Satisfaction Score (CSAT) ในแต่ละ touchpoint</p>
+                        <p>• Net Promoter Score (NPS)</p>
+                        <p>• Cost per Acquisition (CPA)</p>
+                        
+                        <p><strong>ข้อเสนอแนะเพิ่มเติม:</strong></p>
+                        <p>• ควรเชื่อมโยงข้อมูลระหว่าง online-offline ให้ดียิ่งขึ้น</p>
+                        <p>• เพิ่ม feature ให้เช็คสต๊อกสินค้าแต่ละสาขาผ่านเว็บไซต์</p>
+                        <p>• มี Click & Collect (สั่งออนไลน์ รับที่ร้าน)</p>
+                        <p>• ใช้ข้อมูล customer journey ปรับปรุง touchpoint ที่มีปัญหา</p>
+                        <p>• สร้าง personalized experience ตามพฤติกรรมลูกค้า</p>
+                        
+                        <h4>ตัวอย่างประโยคที่ใช้ได้:</h4>
+                        <p>• "ขั้นตอนแรกคือ Awareness ซึ่งลูกค้าได้รับรู้ข้อมูลผ่าน..."</p>
+                        <p>• "ในขั้นตอนนี้ลูกค้ารู้สึก... เพราะว่า..."</p>
+                        <p>• "Omnichannel ช่วยให้ HomePro สามารถ..."</p>
+                        <p>• "KPI ที่สำคัญที่สุดคือ... เพราะว่า..."</p>
+                        <p>• "ข้อเสนอแนะเพิ่มเติมคือ HomePro ควรพัฒนา..."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function switchTab(questionNum) {
+            // Hide all question contents
+            document.querySelectorAll('.question-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected question and guidelines
+            document.getElementById('question' + questionNum).classList.add('active');
+            document.getElementById('guidelines' + questionNum).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+        
+        function toggleGuideline(header) {
+            const content = header.nextElementSibling;
+            const isActive = content.classList.contains('active');
+            
+            // Toggle content
+            content.classList.toggle('active');
+            header.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
